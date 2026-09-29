@@ -2,6 +2,8 @@ export const REPO_URL = 'https://github.com/electrohyun/smocket';
 
 export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://smocket-site.vercel.app';
 
+export const SMOCKET_VERSION = '1.0.0';
+
 export const hero = {
   id: 'hero',
   wordmark: 'smocket',
@@ -9,11 +11,11 @@ export const hero = {
     src: '/cat.webp',
     alt: 'smocket mascot: a cool cat wearing sunglasses',
   },
-  h1: 'Test socket.io without a server.',
+  h1: 'Mock Socket.IO without a server.',
   h1Accent: 'without a server.',
-  sub: "smocket reimplements socket.io's rooms, broadcasts, and acknowledgements in memory — and every release is verified against the real library.",
+  sub: "smocket reimplements Socket.IO's rooms, broadcasts, and acknowledgements in memory — and every release is verified against the real library.",
   tagline: 'Sweet setup, rocket speed.',
-  chips: ['v0.4.1', 'dual-run CI', 'browser-tested'],
+  chips: [`v${SMOCKET_VERSION}`, 'dual-run CI', 'browser-tested'],
   ctas: [
     { label: 'Read the docs', href: `${REPO_URL}#readme`, primary: true },
     { label: 'View on GitHub', href: REPO_URL, primary: false },
@@ -28,7 +30,7 @@ export const hero = {
 export const trace = {
   id: 'trace',
   title: 'See who received what.',
-  desc: 'Rooms, exclusions, and targeted emits resolve exactly the way socket.io resolves them. Here is the delivery record.',
+  desc: 'Rooms, exclusions, and targeted emits follow the supported delivery semantics verified against Socket.IO. Here is the delivery record.',
   sockets: [
     { label: 'A' },
     { label: 'B' },
@@ -55,62 +57,53 @@ export const trace = {
 
 export const pain = {
   id: 'pain',
-  title: 'Before, a second player was out of reach.',
+  title: 'Use your Socket.IO handlers without starting a network server.',
   before: {
-    label: 'Hand-written mock',
-    status: 'Enough for one client.',
-    code: `// test/mock-socket.ts — before smocket
-// A stand-in for socket.io, grown one test at a time.
+    label: 'Node.js Socket.IO mock server',
+    status: 'HTTP server, listening port, and cleanup.',
+    code: `import { once } from 'node:events';
+import { createServer } from 'node:http';
+import type { AddressInfo } from 'node:net';
+import { Server } from 'socket.io';
+import { io as connect } from 'socket.io-client';
 
-type Handler = (...args: any[]) => void;
+const httpServer = createServer();
+const io = new Server(httpServer);
+registerApplication(io);
 
-class MockSocket {
-  id = 'socket-1';
-  private handlers: Record<string, Handler[]> = {};
+httpServer.listen(0, '127.0.0.1');
+await once(httpServer, 'listening');
 
-  on(event: string, fn: Handler) {
-    (this.handlers[event] ??= []).push(fn);
-  }
+const { port } = httpServer.address() as AddressInfo;
+const url = \`http://127.0.0.1:\${port}\`;
+const a = connect(url);
+const b = connect(url);
+const c = connect(url);
 
-  emit(event: string, ...args: any[]) {
-    // One socket means emit only calls its own handlers.
-    // Rooms never enter into it.
-    for (const fn of this.handlers[event] ?? []) {
-      fn(...args);
-    }
-  }
-
-  // Stored nowhere, read nowhere.
-  join(_room: string) {}
-
-  to(_room: string) {
-    // Returning \`this\` sends every broadcast
-    // back to this socket, whoever it was for.
-    return this;
-  }
-}
-
-// The harness assumes one client. A second MockSocket
-// shares no rooms, so B never sees A's strokes.
-const a = new MockSocket();`,
+// Then disconnect every client, close Socket.IO,
+// and close the HTTP server after the test.`,
     todo: null,
   },
   after: {
     label: 'smocket',
-    status: 'Built for rooms full of them.',
-    code: `import { connect, Server } from 'smocket';
+    status: 'The same handlers, no listening server.',
+    code: `import { Server } from 'smocket';
+import { connect } from 'smocket-client';
 
-const io = new Server('http://localhost:3000');
-const a = connect('http://localhost:3000');
-const b = connect('http://localhost:3000');
-const c = connect('http://localhost:3000');`,
+const url = 'http://localhost:3000';
+const io = new Server(url);
+registerApplication(io);
+
+const a = connect(url);
+const b = connect(url);
+const c = connect(url);`,
   },
-  caption: 'One handler map, and still nowhere for the second player to go.',
+  caption: 'registerApplication(io) stays the same.',
 } as const;
 
 export const features = {
   id: 'features',
-  title: 'Built to behave like socket.io.',
+  title: 'Built around Socket.IO behavior.',
   cards: [
     {
       title: 'Delivery fidelity',
@@ -118,7 +111,7 @@ export const features = {
     },
     {
       title: 'Checked against the real thing',
-      body: 'Every test runs twice: once against socket.io, once against smocket. A behavioural difference turns CI red.',
+      body: 'Oracle-backed conformance cases run against both Socket.IO and smocket. Browser, SharedWorker, and packaging checks cover smocket-specific behavior.',
     },
     {
       title: 'No server, no ports',
@@ -137,7 +130,7 @@ export const demo = {
   /* The delivery record is the section above this one's argument; saying it twice
      would make the demo a second Trace. What this section has that Trace does not
      is the other two people — so the copy is about them. */
-  desc: 'One person draws. The other two watch the lines arrive and say what they think it is. Every stroke and every guess is a socket.io event, routed here in the page.',
+  desc: 'One person draws. The other two watch the lines arrive and say what they think it is. Every stroke and every guess is a Socket.IO event, routed here in the page.',
   href: '/demo',
   cta: 'Take the pen',
   preview: {
@@ -163,7 +156,7 @@ export const quickstart = {
     {
       n: 1,
       title: 'Install',
-      code: 'npm install -D smocket',
+      code: 'npm install -D smocket smocket-client',
       isTodo: false,
     },
     {
@@ -174,7 +167,7 @@ import { defineConfig } from 'vitest/config';
 
 export default defineConfig({
   resolve: {
-    alias: { 'socket.io-client': 'smocket' },
+    alias: { 'socket.io-client': 'smocket-client' },
   },
 });`,
       isTodo: false,
@@ -242,8 +235,8 @@ export const footer = {
   id: 'footer',
   tagline: 'Sweet setup, rocket speed.',
   links: [
-    { label: 'Docs', href: `${REPO_URL}#readme`, todo: null },
-    { label: 'Case study', href: '/case-study', todo: null },
+    { label: 'Docs', href: '/docs', todo: null },
+    { label: 'Interactive report', href: '/case-study', todo: null },
     { label: 'GitHub', href: REPO_URL, todo: null },
     { label: 'npm', href: 'https://www.npmjs.com/package/smocket', todo: null },
     { label: 'MIT', href: `${REPO_URL}/blob/main/LICENSE`, todo: null },

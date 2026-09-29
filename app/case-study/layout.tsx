@@ -1,16 +1,15 @@
 import type { Metadata } from 'next';
 
+const title = 'Smocket application case study';
+const description =
+  'How one drawing-game application runs with a Node.js mock server built with Socket.IO or with Smocket, and where the production backend still fits.';
+
 export const metadata: Metadata = {
-  title: 'Application case study',
-  description:
-    'A pinned comparison of test-support approaches for one selected moderated chat-room workflow.',
+  title,
+  description,
   alternates: { canonical: '/case-study' },
-  openGraph: {
-    url: '/case-study',
-    title: 'Application case study',
-    description:
-      'Real Socket.IO, published Smocket, and a handwritten mock in one selected workflow.',
-  },
+  openGraph: { type: 'article', url: '/case-study', title, description },
+  twitter: { card: 'summary_large_image', title, description },
 };
 
 export default function CaseStudyLayout({ children }: Readonly<{ children: React.ReactNode }>) {
