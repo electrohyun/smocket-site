@@ -47,9 +47,6 @@ export default async function OpengraphImage() {
               {hero.h1Accent}
             </div>
           </div>
-          <div style={{ marginTop: 34, fontSize: 27, fontWeight: 700, color: '#b45f18' }}>
-            {hero.tagline}
-          </div>
         </div>
 
         <img src={rocketSrc} width={400} height={430} alt="" style={{ marginLeft: 24 }} />

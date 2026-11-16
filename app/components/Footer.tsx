@@ -7,7 +7,6 @@ export default function Footer() {
       <div className={`inner ${styles.inner}`}>
         <div className={styles.brand}>
           <span className={styles.wordmark}>smocket</span>
-          <span className={styles.tagline}>{footer.tagline}</span>
         </div>
 
         <nav className={styles.links} aria-label="Footer">

@@ -63,20 +63,6 @@
   color: var(--text-dim);
 }
 
-.tagline {
-  margin-top: 18px;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-weight: 700;
-  font-size: 1rem;
-  color: var(--accent-ink);
-}
-
-.spark {
-  color: var(--accent);
-}
-
 .ctas {
   display: flex;
   gap: 12px;

@@ -17,12 +17,6 @@
   font-size: 1.05rem;
 }
 
-.tagline {
-  color: var(--text-dim);
-  font-style: italic;
-  font-size: 0.9rem;
-}
-
 .links {
   display: flex;
   gap: 18px;

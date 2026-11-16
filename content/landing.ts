@@ -16,8 +16,7 @@ export const hero = {
   h1: 'Mock Socket.IO without a server.',
   h1Accent: 'without a server.',
   sub: 'smocket runs Socket.IO rooms, broadcasts, and acknowledgements in memory. Supported behaviour is checked against the real library.',
-  tagline: 'Sweet setup, rocket speed.',
-  chips: [`v${SMOCKET_VERSION}`, 'Compared in CI', 'Browser tested'],
+  chips: [`v${SMOCKET_VERSION}`],
   ctas: [
     { label: 'Read the docs', href: `${REPO_URL}#readme`, primary: true },
     { label: 'View on GitHub', href: REPO_URL, primary: false },
@@ -25,7 +24,7 @@ export const hero = {
   visual: {
     rocket: { src: '/rocket.webp', alt: 'a s’more rocket blasting off' },
     caption:
-      'Packed like a s’more, aimed like a rocket. Each message reaches exactly the sockets it was addressed to, and no others.',
+      'Each message reaches exactly the sockets it was addressed to, and no others.',
   },
 } as const;
 
@@ -239,7 +238,6 @@ type FooterLink = { label: string; href: string | null; todo: string | null };
 
 export const footer = {
   id: 'footer',
-  tagline: 'Sweet setup, rocket speed.',
   links: [
     { label: 'Docs', href: '/docs', todo: null },
     { label: 'GitHub', href: REPO_URL, todo: null },

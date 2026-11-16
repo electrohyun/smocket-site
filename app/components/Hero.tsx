@@ -63,13 +63,6 @@ export default function Hero() {
           <Headline />
           <p className={styles.sub}>{hero.sub}</p>
 
-          <p className={styles.tagline}>
-            <span className={styles.spark} aria-hidden="true">
-              ✦
-            </span>
-            {hero.tagline}
-          </p>
-
           <div className={styles.ctas}>
             {hero.ctas.map((cta) => (
               <a
