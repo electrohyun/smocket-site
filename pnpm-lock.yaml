@@ -18,11 +18,11 @@ importers:
         specifier: 19.2.4
         version: 19.2.4(react@19.2.4)
       smocket:
-        specifier: 0.5.1
-        version: 0.5.1
+        specifier: 1.0.1
+        version: 1.0.1
       smocket-client:
-        specifier: 0.5.1
-        version: 0.5.1(smocket@0.5.1)
+        specifier: 1.0.1
+        version: 1.0.1(smocket@1.0.1)
       socket.io:
         specifier: 4.8.3
         version: 4.8.3(supports-color@7.2.0)
@@ -2305,14 +2305,14 @@ packages:
   siginfo@2.0.0:
     resolution: {integrity: sha512-ybx0WO1/8bSBLEWXZvEd7gMW3Sn3JFlW3TvX1nREbDLRNQNaeNN8WK0meBwPdAaOI7TtRRRJn/Es1zhrrCHu7g==}
 
-  smocket-client@0.5.1:
-    resolution: {integrity: sha512-kwh4eFVoJqKVmmFOyl1IuBHmZjy6isUuu9XlxyEMxCvGFjEj1thyR+j1YoVQww3UrqJRNoeMmImNaEJcKER1CQ==}
+  smocket-client@1.0.1:
+    resolution: {integrity: sha512-Z5dwF1Ou2zN8tpbA0mMfl1j19D1ETk7piUNl+vv5xNBpH6qHTaUDKqwZa+mKaCS2UdanOeUMWwOomh99nB+yPQ==}
     engines: {node: '>=20'}
     peerDependencies:
-      smocket: 0.5.1
+      smocket: 1.0.1
 
-  smocket@0.5.1:
-    resolution: {integrity: sha512-MPlruOtqWEAE9ki887fn9lHbrau4lYDOFFhsD6M6pvb3/6g41x0SDtxplWz4PT/nAgsQT7wqWCqYQokvTTmS6g==}
+  smocket@1.0.1:
+    resolution: {integrity: sha512-i2HI6watVGRpcjYZUH61c5gF0GVWlqE40Wa5qgbpp7IW5pt84nVS4XButHotA7yjspZ8OkxP2N7Na3tyK/onKQ==}
     engines: {node: '>=20'}
 
   socket.io-adapter@2.5.8:
@@ -5007,11 +5007,11 @@ snapshots:
 
   siginfo@2.0.0: {}
 
-  smocket-client@0.5.1(smocket@0.5.1):
+  smocket-client@1.0.1(smocket@1.0.1):
     dependencies:
-      smocket: 0.5.1
+      smocket: 1.0.1
 
-  smocket@0.5.1: {}
+  smocket@1.0.1: {}
 
   socket.io-adapter@2.5.8(supports-color@7.2.0):
     dependencies:
