@@ -127,7 +127,7 @@ export const features = {
 
 export const demo = {
   id: 'demo',
-  title: 'Three players, no backend server.',
+  title: 'Three players without a backend server.',
   /* The delivery record is the section above this one's argument; saying it twice
      would make the demo a second Trace. What this section has that Trace does not
      is the other two people — so the copy is about them. */
