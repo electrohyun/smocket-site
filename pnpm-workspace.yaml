@@ -5,5 +5,5 @@ allowBuilds:
   sharp: false
   unrs-resolver: false
 minimumReleaseAgeExclude:
-  - smocket-client@1.0.0
-  - smocket@1.0.0
+  - smocket-client@1.0.1
+  - smocket@1.0.1

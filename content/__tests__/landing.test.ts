@@ -4,7 +4,7 @@ import { features, footer, hero, pain, quickstart, SMOCKET_VERSION, trace } from
 
 describe('landing publication links', () => {
   it('shows the current release and routes footer readers to the docs proxy', () => {
-    expect(SMOCKET_VERSION).toBe('1.0.0');
+    expect(SMOCKET_VERSION).toBe('1.0.1');
     expect(packageJson.dependencies.smocket).toBe(SMOCKET_VERSION);
     expect(packageJson.dependencies['smocket-client']).toBe(SMOCKET_VERSION);
     expect(hero.chips).toContain(`v${SMOCKET_VERSION}`);
