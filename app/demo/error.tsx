@@ -13,7 +13,7 @@ export default function DemoError({ reset }: { error: Error; reset: () => void }
     <div className={styles.wrap} role="alert">
       <p className={styles.title}>The round hit a snag.</p>
       <p className={styles.sub}>
-        Nothing left this tab — it all runs here. Start the round over.
+        Start the round over to try again.
       </p>
       <button type="button" className={styles.retry} onClick={reset}>
         restart

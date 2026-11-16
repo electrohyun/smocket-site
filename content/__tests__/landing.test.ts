@@ -15,7 +15,7 @@ describe('landing publication links', () => {
   it('describes the supported comparison and installs both package roles', () => {
     expect(trace.desc).not.toContain('resolve exactly');
     expect(features.cards[1].body).toContain(
-      'Oracle-backed conformance cases run against both Socket.IO and smocket.',
+      'The same conformance cases run against Socket.IO and smocket.',
     );
     expect(features.cards[1].body).not.toContain('Every test runs twice');
     expect(quickstart.steps[0].code).toBe('npm install -D smocket smocket-client');

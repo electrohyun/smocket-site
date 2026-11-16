@@ -1,8 +1,10 @@
+import { dependencies } from '../package.json';
+
 export const REPO_URL = 'https://github.com/electrohyun/smocket';
 
 export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://smocket-site.vercel.app';
 
-export const SMOCKET_VERSION = '1.0.1';
+export const SMOCKET_VERSION = dependencies.smocket;
 
 export const hero = {
   id: 'hero',
@@ -13,9 +15,9 @@ export const hero = {
   },
   h1: 'Mock Socket.IO without a server.',
   h1Accent: 'without a server.',
-  sub: "smocket reimplements Socket.IO's rooms, broadcasts, and acknowledgements in memory — and every release is verified against the real library.",
+  sub: 'smocket runs Socket.IO rooms, broadcasts, and acknowledgements in memory. Supported behaviour is checked against the real library.',
   tagline: 'Sweet setup, rocket speed.',
-  chips: [`v${SMOCKET_VERSION}`, 'dual-run CI', 'browser-tested'],
+  chips: [`v${SMOCKET_VERSION}`, 'Compared in CI', 'Browser tested'],
   ctas: [
     { label: 'Read the docs', href: `${REPO_URL}#readme`, primary: true },
     { label: 'View on GitHub', href: REPO_URL, primary: false },
@@ -107,30 +109,30 @@ export const features = {
   cards: [
     {
       title: 'Delivery fidelity',
-      body: 'Rooms and socket ids live in the same bidirectional maps socket.io uses. Fan-out is a set operation, not a loop over guesses.',
+      body: 'Room membership and socket ids determine who receives an event. Room unions and exclusions select each recipient once.',
     },
     {
       title: 'Checked against the real thing',
-      body: 'Oracle-backed conformance cases run against both Socket.IO and smocket. Browser, SharedWorker, and packaging checks cover smocket-specific behavior.',
+      body: 'The same conformance cases run against Socket.IO and smocket. Browser, SharedWorker, and package checks cover behaviour specific to smocket.',
     },
     {
       title: 'No server, no ports',
-      body: 'Nothing binds, nothing listens. Tests start and finish in the same process.',
+      body: 'The mock runs without a network server or a listening port. Use it in tests, in a browser page, or in a SharedWorker shared by browser tabs.',
     },
     {
       title: 'Honest about its limits',
-      body: 'What a mock cannot have, smocket does not pretend to have. The list is short and written down.',
+      body: 'Supported behaviour, deliberate differences, and transport features outside its scope are documented.',
     },
   ],
 } as const;
 
 export const demo = {
   id: 'demo',
-  title: 'Three players, one page, no server.',
+  title: 'Three players, no backend server.',
   /* The delivery record is the section above this one's argument; saying it twice
      would make the demo a second Trace. What this section has that Trace does not
      is the other two people — so the copy is about them. */
-  desc: 'One person draws. The other two watch the lines arrive and say what they think it is. Every stroke and every guess is a Socket.IO event, routed here in the page.',
+  desc: 'Draw and guess in one tab with scripted players, or play across browser tabs. Smocket routes the events in your browser without a Socket.IO backend.',
   href: '/demo',
   cta: 'Take the pen',
   preview: {
@@ -145,7 +147,7 @@ export const demo = {
     replay: 'Play again',
     /* The frame is a single image to a screen reader, so this has to carry what
        the drawing and the guesses together say. */
-    alt: 'A recorded round of the drawing game: a giraffe appears stroke by stroke while two players guess — a horse, then a deer — until the spots land and the second player answers giraffe.',
+    alt: 'A recorded round of the drawing game: a giraffe appears stroke by stroke while two players guess a horse, then a deer, until the spots land and the second player answers giraffe.',
   },
 } as const;
 
@@ -184,8 +186,8 @@ it('delivers a room message to the other member', async () => {
   const io = new Server(url);
 
   io.on('connection', (socket: ServerSocketContract) => {
-    socket.on('join', (room: string, ack: () => void) => {
-      void socket.join(room);
+    socket.on('join', async (room: string, ack: () => void) => {
+      await socket.join(room);
       ack();
       socket.on('message', (text: string) => {
         socket.to(room).emit('message', text);
@@ -193,15 +195,19 @@ it('delivers a room message to the other member', async () => {
     });
   });
 
-  // joinChat still imports io from socket.io-client.
-  const a = joinChat(url, 'alice', 'general');
-  const b = joinChat(url, 'bob', 'general');
-  await Promise.all([a.ready, b.ready]);
+  try {
+    // joinChat still imports io from socket.io-client.
+    const a = joinChat(url, 'alice', 'general');
+    const b = joinChat(url, 'bob', 'general');
+    await Promise.all([a.ready, b.ready]);
 
-  const heard = new Promise((resolve) => b.onMessage(resolve));
-  a.send('hello');
+    const heard = new Promise((resolve) => b.onMessage(resolve));
+    a.send('hello');
 
-  await expect(heard).resolves.toBe('hello');
+    await expect(heard).resolves.toBe('hello');
+  } finally {
+    await io.close();
+  }
 });`,
       isTodo: false,
     },
@@ -216,16 +222,16 @@ export const scope = {
     'Broadcast, with and without exclusions',
     'Targeted emits by socket id',
     'Acknowledgements, including timeouts',
-    'Middleware, handshake, and per-socket data',
+    'Middleware, handshake, and data stored on each socket',
     'Disconnect cleanup',
   ],
-  cannotTitle: 'What a mock cannot have',
+  cannotTitle: 'What smocket does not reproduce',
   cannot: [
-    'Reconnection behaviour — there is no "later" to wait for',
-    'Transport fallback — there is no transport',
-    'Heartbeat — there is no connection to check',
-    'Multi-server adapters — there is one process',
-    'Binary encoding — nothing is serialised',
+    'Automatic reconnection after network failures',
+    'Fallback between WebSocket and HTTP long polling',
+    'Network heartbeat and connection health checks',
+    'Scaling across servers with adapters such as Redis',
+    'Binary protocol encoding and network framing',
   ],
 } as const;
 

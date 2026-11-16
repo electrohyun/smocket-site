@@ -1,7 +1,19 @@
+import type { Metadata } from 'next';
 import DemoBrand from '../components/DemoBrand';
 import MultiTabView from '../components/MultiTabView';
 import type { MultiSeat } from '../lib/multi-events';
 import { randomUUID } from 'node:crypto';
+
+export const metadata: Metadata = {
+  title: 'Multi tab drawing game',
+  description: 'Open three tabs in the same browser to draw and guess together. Smocket runs the game in a shared browser worker without a Socket.IO backend.',
+  alternates: { canonical: '/demo/multi' },
+  openGraph: {
+    url: '/demo/multi',
+    title: 'Multi tab drawing game',
+    description: 'Open three tabs in the same browser to draw and guess together. Smocket runs the game in a shared browser worker without a Socket.IO backend.',
+  },
+};
 
 const SESSION_PATTERN = /^[a-zA-Z0-9_-]{1,64}$/;
 
