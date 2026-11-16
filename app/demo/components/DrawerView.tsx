@@ -227,7 +227,7 @@ export default function DrawerView({ replay = false }: { replay?: boolean }) {
               <span className={styles.resultName} data-socket={ended.winner}>
                 {ended.winner}
               </span>
-              {' guessed it — '}
+              {' guessed it: '}
               <span className={styles.resultWord} data-socket="A">
                 {ended.word}
               </span>
@@ -251,7 +251,7 @@ export default function DrawerView({ replay = false }: { replay?: boolean }) {
         <div className={styles.footer}>
           <p className={styles.hint}>
             {replay
-              ? 'Replaying — the strokes come from a recording, everything else happens live again. Watch delivery in the record on the right.'
+              ? 'Replaying recorded strokes. Everything else runs live again. Watch delivery in the record on the right.'
               : ended
                 ? 'Round over. The drawing is stroke by stroke, the record delivery by delivery.'
                 : 'Draw. The record on the right shows who each stroke reached.'}

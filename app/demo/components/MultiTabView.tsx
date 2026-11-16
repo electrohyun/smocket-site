@@ -102,12 +102,12 @@ function PlayerSlot({
 }
 
 function hintFor(phase: MultiSessionState['phase'] | 'waiting', isDrawer: boolean): string {
-  if (phase === 'ended') return 'One developer just reproduced a three-player realtime UI without a Socket.IO backend.';
+  if (phase === 'ended') return 'You just ran a realtime UI for three players without a Socket.IO backend.';
   if (phase === 'active') return isDrawer
     ? 'Draw. The delivery record shows the real events observed by this tab.'
     : 'Guess from the drawing. The delivery record shows the real events observed by this tab.';
   if (phase === 'countdown') return 'Three players are ready. The round starts together.';
-  return 'Build and preview a three-player realtime UI before the backend is ready.';
+  return 'Build and preview a realtime UI for three players before the backend is ready.';
 }
 
 export default function MultiTabView({
@@ -403,7 +403,7 @@ export default function MultiTabView({
             {ended && !showFanfare && winnerLabel && (
               <div className={styles.result} role="status">
                 <span className={styles.resultName} data-socket={winnerLabel}>{winnerLabel}</span>
-                {' guessed it — '}
+                {' guessed it: '}
                 <span className={styles.resultWord} data-socket="A">{ended.word}</span>
               </div>
             )}
@@ -435,7 +435,7 @@ export default function MultiTabView({
               />
               <button type="submit" className={styles.send} disabled={!canGuess || !input.trim()}>Send</button>
               <output className={styles.ack} aria-live="polite">
-                {guessAck === 'wrong' ? 'Guess acknowledged — keep trying.' : guessAck === 'correct' ? 'Correct guess acknowledged.' : guessAck === 'rejected' ? 'The round is not accepting guesses.' : ''}
+                {guessAck === 'wrong' ? 'Guess acknowledged. Keep trying.' : guessAck === 'correct' ? 'Correct guess acknowledged.' : guessAck === 'rejected' ? 'The round is not accepting guesses.' : ''}
               </output>
             </form>
           )}

@@ -5,7 +5,7 @@
 
 # smocket-site
 
-The landing page and interactive demo for [smocket](https://github.com/electrohyun/smocket), an in-memory Socket.IO mock for testing rooms, broadcasts, acknowledgements, and multiple clients without opening a server.
+The landing page and interactive demo for [smocket](https://github.com/electrohyun/smocket), a Socket.IO mock that runs rooms, broadcasts, acknowledgements, and multiple clients in memory without a network server.
 
 [Visit the site](https://smocket-site.vercel.app) · [Try the demo](https://smocket-site.vercel.app/demo) · [Read the smocket docs](https://github.com/electrohyun/smocket#readme)
 
@@ -16,8 +16,9 @@ The landing page and interactive demo for [smocket](https://github.com/electrohy
 ## What lives here
 
 - A responsive product landing page with light, dark, and system themes
-- A self-playing preview backed by a real in-memory smocket round
-- An interactive `/demo` with drawer and observer viewpoints
+- A preview that plays recorded strokes through a live smocket round
+- A Single tab demo with scripted players and drawer or observer viewpoints
+- A Multi tab demo with three browser tabs sharing a game through a SharedWorker
 - A delivery trace that exposes rooms, recipients, exclusions, and acknowledgements
 - Metadata, social images, a web manifest, robots.txt, and a sitemap
 
