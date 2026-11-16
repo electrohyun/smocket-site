@@ -18,7 +18,6 @@ The landing page and interactive demo for [smocket](https://github.com/electrohy
 - A responsive product landing page with light, dark, and system themes
 - A self-playing preview backed by a real in-memory smocket round
 - An interactive `/demo` with drawer and observer viewpoints
-- A four-section `/case-study` about a Node.js Socket.IO mock server, Smocket, shared application code, and the production boundary
 - A delivery trace that exposes rooms, recipients, exclusions, and acknowledgements
 - Metadata, social images, a web manifest, robots.txt, and a sitemap
 
@@ -33,10 +32,8 @@ pnpm install
 pnpm dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) for the landing page,
-[http://localhost:3000/demo](http://localhost:3000/demo) for the interactive demo,
-or [http://localhost:3000/case-study](http://localhost:3000/case-study) for the
-interactive report.
+Open [http://localhost:3000](http://localhost:3000) for the landing page or
+[http://localhost:3000/demo](http://localhost:3000/demo) for the interactive demo.
 
 The default development build runs the demo in memory by resolving
 `socket.io-client` to `smocket-client`. To run the same UI against a Node.js Socket.IO server,
@@ -75,12 +72,10 @@ integration tests use an ephemeral port instead.
 ```text
 app/
 ├── components/       Landing page sections and shared UI
-├── case-study/       Four-section interactive report
 ├── demo/             Interactive demo, playback, trace, and tests
 ├── layout.tsx        Site metadata, fonts, and theme bootstrap
 └── page.tsx          Landing page composition
 content/
-├── interactive-report.ts  Case study copy, selected behavior, source links, and boundaries
 └── landing.ts             Landing copy and code samples
 public/               Static images and icons
 scripts/              Drawing seed tooling

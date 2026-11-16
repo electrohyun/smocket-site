@@ -236,7 +236,6 @@ export const footer = {
   tagline: 'Sweet setup, rocket speed.',
   links: [
     { label: 'Docs', href: '/docs', todo: null },
-    { label: 'Interactive report', href: '/case-study', todo: null },
     { label: 'GitHub', href: REPO_URL, todo: null },
     { label: 'npm', href: 'https://www.npmjs.com/package/smocket', todo: null },
     { label: 'MIT', href: `${REPO_URL}/blob/main/LICENSE`, todo: null },
